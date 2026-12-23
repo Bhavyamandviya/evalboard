@@ -1,5 +1,7 @@
 # Evalboard
 
+**Live demo: https://evalboard-kv08.onrender.com** (free Render instance; the first request after it sleeps takes about a minute.)
+
 **LLM observability and regression evals on MongoDB.** A tiny TypeScript SDK wraps your Anthropic client and ships every call to a Node ingest API as one trace document. A React dashboard shows what each LLM feature costs, how fast it is and where it fails, compares prompt versions on production traffic, and runs regression suites with an LLM judge and red/green diffs before a new prompt ships.
 
 It runs with no paid keys: `npm run seed` loads 30 days of traffic for *Lumen Desk*, a fictional helpdesk SaaS, and evals replay recorded outputs with a heuristic judge. Set `EVALBOARD_AI=claude` to generate and judge with Claude instead.
