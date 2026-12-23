@@ -1,0 +1,22 @@
+# Render blueprint: one web service runs the API and serves the built dashboard.
+# Change streams and SSE need a long-lived process, so this isn't a serverless deploy.
+services:
+  - type: web
+    name: evalboard
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: API_PORT
+        value: "10000"
+      # Keeps the seeded demo data inside the 24h / 7d windows after the free instance wakes up.
+      - key: EVALBOARD_DEMO_CLOCK
+        value: "1"
+      - key: EVALBOARD_INGEST_KEY
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false
