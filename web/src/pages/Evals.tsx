@@ -30,10 +30,10 @@ export function EvalsPage() {
             </>
           ) : (
             <>
-              <Badge tone="accent">Offline demo</Badge>
+              <Badge tone="accent">Recorded outputs</Badge>
               <span className="text-muted">
-                No API key: runs replay outputs recorded per version, and rubric items use a keyword heuristic (reasons start with “heuristic:”). Set{" "}
-                <span className="font-mono text-ink">EVALBOARD_AI=claude</span> to generate and judge with Claude.
+                Runs replay the outputs recorded for each prompt version, and rubric items are scored by a keyword heuristic (reasons
+                start with “heuristic:”). With Claude enabled, outputs are generated live and judged by Claude.
               </span>
             </>
           )}

@@ -51,7 +51,7 @@ export function Layout() {
             <span className="hidden items-center gap-2 text-muted sm:flex" title={live.mode === "change-stream" ? "MongoDB change stream → SSE" : "Live feed unavailable"}>
               <span className={`h-2 w-2 rounded-full ${live.connected ? "pulse-dot bg-ok" : "bg-faint"}`} />
               {live.connected ? "Live" : "Offline"}
-              <span className="font-mono text-faint">Lumen Desk · demo</span>
+              <span className="font-mono text-faint">Lumen Desk · production</span>
             </span>
             <a href="https://github.com/Bhavyamandviya/evalboard" target="_blank" rel="noreferrer" className="text-muted transition hover:text-ink">
               GitHub ↗
@@ -62,6 +62,9 @@ export function Layout() {
       <main className="mx-auto max-w-7xl px-6 pt-8 pb-16">
         <Outlet />
       </main>
+      <footer className="border-t border-line py-4 text-center text-xs text-faint">
+        Lumen Desk is an illustrative helpdesk; its traffic and feedback are generated.
+      </footer>
     </div>
   );
 }
