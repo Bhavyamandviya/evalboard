@@ -42,6 +42,8 @@ export function TimeChart({ points, series, height = 200, yFormat, xFormat, tipF
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
+    // Measure before the first paint, so a phone never sees the 600px default.
+    setW(Math.max(200, el.clientWidth));
     const ro = new ResizeObserver(([e]) => setW(Math.max(200, e.contentRect.width)));
     ro.observe(el);
     return () => ro.disconnect();
@@ -113,10 +115,12 @@ export function TimeChart({ points, series, height = 200, yFormat, xFormat, tipF
         {markers.map((m, mi) => {
           const mx = xOfT(new Date(m.at).getTime());
           if (mx < pad.l || mx > pad.l + iw) return null;
+          // Labels that would run past the right edge go on the left of their line (about 6px per character).
+          const flip = mx + 4 + m.label.length * 6.1 > w;
           return (
             <g key={m.label + m.at}>
               <line x1={mx} x2={mx} y1={pad.t} y2={pad.t + ih} stroke="var(--color-violet)" strokeDasharray="3 3" />
-              <text x={mx + 4} y={pad.t + 10 + (mi % 3) * 13} fontSize={10} fill="var(--color-violet)" className="font-mono">
+              <text x={flip ? mx - 4 : mx + 4} y={pad.t + 10 + (mi % 3) * 13} textAnchor={flip ? "end" : "start"} fontSize={10} fill="var(--color-violet)" className="font-mono">
                 {m.label}
               </text>
             </g>

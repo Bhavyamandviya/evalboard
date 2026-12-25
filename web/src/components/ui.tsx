@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { delta } from "../lib/format";
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <section className={`rounded-xl border border-line bg-panel/80 ${className}`}>{children}</section>;
+  return <section className={`min-w-0 rounded-xl border border-line bg-panel/80 ${className}`}>{children}</section>;
 }
 
 export function CardHeader({ title, hint, right }: { title: string; hint?: ReactNode; right?: ReactNode }) {

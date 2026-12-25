@@ -54,7 +54,7 @@ export function SetupPage() {
           <CardHeader title="Wrap the client" hint="sdk/src/index.ts" />
           <Code>{SDK}</Code>
         </Card>
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-6">
           <Card>
             <CardHeader title="Time retrieval and tool steps" hint="Spans show up as a waterfall in the trace drawer" />
             <Code>{SPANS}</Code>

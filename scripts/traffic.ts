@@ -58,7 +58,7 @@ async function one(n: number) {
     const client = eb.wrap(anthropic ?? standIn(() => summaryFor(version, tk, i)), {
       feature: "ticket-summary",
       prompt: { name: "summarize-ticket", version, template: SUMMARY_TEMPLATES[version] },
-      metadata: { customerTier: ["free", "pro", "business"][n % 3], channel: "chat", ticketRef: tk.ref, source: "npm run traffic" },
+      metadata: { customerTier: ["free", "pro", "business"][n % 3], channel: "chat", ticketRef: tk.ref },
     });
     const msg = await client.messages.create({ model, max_tokens: 400, messages: [{ role: "user", content: render(SUMMARY_TEMPLATES[version], { ticket: tk.text }) }] });
     if (Math.random() < 0.3) await eb.feedback(traceIdOf(msg)!, version === "v3" && Math.random() < 0.3 ? -1 : 1);
@@ -69,13 +69,13 @@ async function one(n: number) {
     const client = eb.wrap(anthropic ?? standIn(() => c.v2), {
       feature: "intent-classify",
       prompt: { name: "classify-intent", version: "v2", template: INTENT_TEMPLATES.v2 },
-      metadata: { channel: "email", source: "npm run traffic" },
+      metadata: { channel: "email" },
     });
     await client.messages.create({ model: "claude-haiku-5-5", max_tokens: 10, messages: [{ role: "user", content: render(INTENT_TEMPLATES.v2, { message: c.message }) }] });
     return "intent-classify v2";
   }
   const qa = KB_QUESTIONS[n % KB_QUESTIONS.length];
-  const t = eb.start({ feature: "kb-answer", prompt: { name: "kb-answer", version: "v2" }, metadata: { kbSection: qa.section, source: "npm run traffic" } });
+  const t = eb.start({ feature: "kb-answer", prompt: { name: "kb-answer", version: "v2" }, metadata: { kbSection: qa.section } });
   const docs = await t.span("vector-search", "retrieval", () => new Promise<number>((r) => setTimeout(() => r(5), 60 + Math.random() * 120)), { index: "kb_articles_v4", k: 20 });
   await t.span("rerank", "tool", () => new Promise((r) => setTimeout(r, 90)), { kept: docs });
   await t.llm(anthropic ?? standIn(() => qa.a), { model: "claude-opus-5-6", max_tokens: 800, messages: [{ role: "user", content: `Articles: ${docs}\n\nQuestion: ${qa.q}` }] });

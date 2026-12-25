@@ -80,7 +80,7 @@ export function OverviewPage() {
       )}
 
       <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-6">
           <Card>
             <CardHeader title="Spend" hint={`USD per ${data?.unit ?? "bucket"} · dashed lines are prompt rollouts`} right={<Legend series={COST} />} />
             <div className="px-3 pt-3 pb-2">
@@ -102,7 +102,7 @@ export function OverviewPage() {
             </div>
           </Card>
         </div>
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-6">
           <LiveFeed />
           {data && (
             <Card>
